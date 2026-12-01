@@ -1,58 +1,55 @@
 ---
 runbook: true
 repo: claude-code-skills
-status: active
+status: shipped
 type: tool
-updated: 2026-07-16
+updated: 2026-12-01
 health: unknown
 deploy: not deployed
 next: review runbook
+owner: personal
+verdict: keep
 ---
 
 # claude-code-skills — Runbook
 
 ## Purpose
 
-`claude-code-skills` is a curated public collection of production Claude Code skills. The README describes the repo as extracted from a private daily-use collection and scrubbed for public release.
+`claude-code-skills` is a curated, publicly released collection of production Claude Code skills extracted from a larger private collection. It packages reusable operating judgment for product planning, verification and shipping, dependency hygiene, local-model offload, Cloudflare work, architecture patterns, and project-specific development workflows.
 
-The repository provides skill directories containing `SKILL.md` files, with optional `scripts/` and `references/` directories. Skills cover product planning, verification, shipping, dependency hygiene, local-LLM offload, Cloudflare knowledge packs, architecture patterns, project-scoped examples, and utilities.
+Each skill is a directory centered on `SKILL.md`, with optional deterministic scripts and reference material. Claude Code loads a skill on demand when a user invokes it or when a task matches its description.
 
 ## Stack
 
-- Markdown-based Claude Code skills.
-- Each skill is centered on a `SKILL.md` file.
-- Some skills include `references/` documentation.
-- Some skills may include deterministic `scripts/`, per README convention.
-- License: MIT.
+- Markdown skill definitions in `SKILL.md` files.
+- Optional `scripts/` and `references/` directories.
+- Claude Code as the documented skill runtime.
+- MIT license, as stated in the README.
 
 ## Where it runs
 
-Unknown as a deployed service. The README documents local installation into a Claude Code skills folder.
+No service host or deployment environment is documented. The README installs selected skills into the local Claude Code user skills directory:
 
-Installed skills run where Claude Code loads user skills from:
-
-```bash
+```text
 ~/.claude/skills/
 ```
 
 ## Run / deploy
 
-No deployment target is documented.
-
-Install one skill from a clone:
+There is no documented deployment. Clone the repository and install a selected skill locally:
 
 ```bash
 git clone https://github.com/qvidal01/claude-code-skills.git
 cp -R claude-code-skills/<skill-name> ~/.claude/skills/<skill-name>
 ```
 
-The README also says the whole repository can be cloned and selected skills symlinked into the skills folder.
+The README also permits cloning the whole repository and symlinking selected skill directories, but does not provide a symlink command.
 
 ## Health & recovery
 
-Health is unknown. No health check, CI status, runtime host, or recovery process is documented in the inspected repo files.
+Health is unknown. The repository documents no automated health check, CI gate, runtime status endpoint, or recovery procedure.
 
-Recovery for local installation is limited to reinstalling a skill from the repository:
+For a missing or damaged local copy, restore the selected skill from a clean repository checkout:
 
 ```bash
 cp -R claude-code-skills/<skill-name> ~/.claude/skills/<skill-name>
@@ -60,10 +57,12 @@ cp -R claude-code-skills/<skill-name> ~/.claude/skills/<skill-name>
 
 ## Current status
 
-The most recent commit in `git log --oneline -30` is `7bbffa0 Initial public release: 29 curated Claude Code skills`, dated 2026-07-02. Because that is within 30 days of 2026-07-16, this runbook marks the repo as active. No TODO, NEXT_SESSION, existing docs, shipped/live note, deploy target, or newer status note was found.
+The collection is shipped: the README describes production, battle-tested skills scrubbed for public release. The two commits in the available 30-commit history are the initial public release on 2026-07-02 and the first runbook on 2026-07-16. No later development, TODO, `NEXT_SESSION`, deployment target, or Odoo project is documented in the permitted repository sources.
+
+Verdict reason: Keep the released, reusable skill collection; it remains installable and documents workflows not otherwise represented in this repository.
 
 ## Links
 
-- README: `README.md`
-- License: `LICENSE`
-- Public repo from README install command: `https://github.com/qvidal01/claude-code-skills.git`
+- [README](../README.md)
+- [License](../LICENSE)
+- [Documented clone source](https://github.com/qvidal01/claude-code-skills.git)
